@@ -1,16 +1,34 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import DashboardLayout from "@/components/layout/DashboardLayout";
+import KPIStrip from "@/components/dashboard/KPIStrip";
+import EmergencyCard from "@/components/dashboard/EmergencyCard";
+import KenyaMapOverview from "@/components/dashboard/KenyaMapOverview";
+import QuickInsights from "@/components/dashboard/QuickInsights";
+import { emergencies } from "@/data/mockData";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
+    <DashboardLayout breadcrumbs={[{ label: "Overview" }]}>
+      <div className="space-y-6 animate-fade-in">
+        <KPIStrip />
+
+        <div className="grid grid-cols-3 gap-6">
+          <div className="col-span-2 space-y-4">
+            <h2 className="text-sm font-semibold text-foreground">Active Emergencies</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {emergencies.map((e) => (
+                <EmergencyCard key={e.id} emergency={e} />
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <KenyaMapOverview />
+            <QuickInsights />
+          </div>
+        </div>
+      </div>
+    </DashboardLayout>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
