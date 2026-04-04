@@ -16,9 +16,9 @@ class AppTopNav extends HTMLElement {
             <div class="flex justify-between items-center w-full px-6 py-4 max-w-[1440px] mx-auto">
                 <div class="flex items-center gap-8">
                     <div class="flex items-center gap-3">
-                        <img alt="WHO Kenya" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ug8GvPPp82XFCTD18RqZrhVJG2i-Dmi6pxdpCb4MMTjXE_ffpj49X44CO3pC6A4Qhh64BR88FqLZya0sIyTe8TT5eRCakiexj4JrKb6w2uQaRgc-C0Is5DCI1CTZfErzDZJNCBhNsPH34a1Ef5ZB8EvDOmP1NVAtot8dhMb_paIMqC_eG4x13owQcv1V8f3L8cOcL0cyKWhgFX69wvPIA5XCfJAdDdrywz6VnZXwCIdN9t3na12XB5pAZBA7nLnZHSgC85-A7KwEbI"/>
+                        <img alt="WHO Kenya Logo" class="h-9 w-auto object-contain" src="https://upload.wikimedia.org/wikipedia/commons/c/c2/WHO_logo.svg"/>
                         <div class="h-8 w-[1px] bg-outline-variant mx-2 hidden md:block"></div>
-                        <span class="text-lg font-extrabold text-primary dark:text-primary font-manrope tracking-tight hidden md:inline">Health Emergencies</span>
+                        <span class="text-lg font-extrabold text-on-surface dark:text-white font-manrope tracking-tight hidden md:inline">WHO Kenya<span class="text-primary font-normal ml-2">| Health Emergencies</span></span>
                     </div>
                     <div class="hidden md:flex gap-6">
                         <a class="${summaryClass}" href="summary.html">Summary</a>

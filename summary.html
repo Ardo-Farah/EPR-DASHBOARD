@@ -28,9 +28,10 @@
     </nav>
 <<<<
     <!-- Epidemiological Context Bar -->
-    <div class="flex justify-start lg:justify-end text-xs text-on-surface-variant font-medium mb-[-1rem]">
-        <div class="flex items-center gap-4">
+    <div class="flex justify-start lg:justify-end text-lg text-on-surface font-medium mb-2">
+        <div class="flex items-center">
             <span id="epi-week-context">Epi Week 13, 2026 (Mar 23–29)</span>
+            <span class="mx-3 text-outline">|</span>
             <span id="last-updated-context">April 1, 2026, 08:00 EAT</span>
         </div>
     </div>
@@ -43,7 +44,7 @@
     <!-- Top-Level Summary Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Card 1: New Events (Blue) -->
-        <div class="bg-surface-container-low rounded-xl shadow-sm p-6 border-t-4 border-primary">
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-on-surface-variant font-medium">New Events</p>
@@ -55,7 +56,7 @@
             </div>
         </div>
         <!-- Card 2: Ongoing Events (Red) -->
-        <div class="bg-surface-container-low rounded-xl shadow-sm p-6 border-t-4 border-error">
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-on-surface-variant font-medium">Ongoing Events</p>
@@ -67,7 +68,7 @@
             </div>
         </div>
         <!-- Card 3: Outbreaks (Orange) -->
-        <div class="bg-surface-container-low rounded-xl shadow-sm p-6 border-t-4 border-tertiary">
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-on-surface-variant font-medium">Outbreaks</p>
@@ -79,7 +80,7 @@
             </div>
         </div>
         <!-- Card 4: Humanitarian (Green) -->
-        <div class="bg-surface-container-low rounded-xl shadow-sm p-6 border-t-4 border-green-600">
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm text-on-surface-variant font-medium">Humanitarian</p>
@@ -88,6 +89,29 @@
                 <div class="bg-green-100 p-3 rounded-full text-green-700">
                     <span class="material-symbols-outlined">flood</span>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Classification by WHO Grade -->
+    <div class="space-y-4 mt-8 mb-4">
+        <h2 class="text-2xl font-bold font-headline">Event Classification by WHO Grade</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div class="bg-error text-white rounded-xl shadow-sm p-6 flex flex-col items-center justify-center">
+                <p class="text-4xl font-extrabold font-headline mb-1" id="grade-3-count">-</p>
+                <p class="text-sm font-semibold tracking-wide uppercase opacity-90">Grade 3</p>
+            </div>
+            <div class="bg-tertiary text-white rounded-xl shadow-sm p-6 flex flex-col items-center justify-center">
+                <p class="text-4xl font-extrabold font-headline mb-1" id="grade-2-count">-</p>
+                <p class="text-sm font-semibold tracking-wide uppercase opacity-90">Grade 2</p>
+            </div>
+            <div class="bg-[#eab308] text-white rounded-xl shadow-sm p-6 flex flex-col items-center justify-center">
+                <p class="text-4xl font-extrabold font-headline mb-1" id="grade-1-count">-</p>
+                <p class="text-sm font-semibold tracking-wide uppercase opacity-90">Grade 1</p>
+            </div>
+            <div class="bg-outline-variant text-white rounded-xl shadow-sm p-6 flex flex-col items-center justify-center">
+                <p class="text-4xl font-extrabold font-headline mb-1" id="ungraded-count">-</p>
+                <p class="text-sm font-semibold tracking-wide uppercase opacity-90">Ungraded</p>
             </div>
         </div>
     </div>
@@ -265,12 +289,54 @@
                     "deaths": 8,
                     "cfr": "2.3%",
                     "counties": 12
+                },
+                {
+                    "name": "Measles",
+                    "grade": 1,
+                    "trend": "decreasing",
+                    "cases": 1204,
+                    "newCases": 12,
+                    "deaths": 14,
+                    "cfr": "1.2%",
+                    "counties": 18
+                },
+                {
+                    "name": "Cholera",
+                    "grade": 3,
+                    "trend": "increasing",
+                    "cases": 4120,
+                    "newCases": 210,
+                    "deaths": 64,
+                    "cfr": "1.5%",
+                    "counties": 9
+                },
+                {
+                    "name": "Flood Impact",
+                    "grade": 2,
+                    "trend": "stable",
+                    "cases": 120000,
+                    "newCases": 0,
+                    "deaths": 34,
+                    "cfr": "0%",
+                    "counties": 23
                 }
             ]
         };
-        // The HTML structure above already maps to this mock data visually.
+
+        // Populate WHO Grade count automatically
+        document.addEventListener('DOMContentLoaded', () => {
+            const counts = { 3: 0, 2: 0, 1: 0, 0: 0 }; // 0 for ungraded
+            MOCK_DATA.events.forEach(ev => {
+                const g = ev.grade || 0;
+                if (counts[g] !== undefined) counts[g]++;
+            });
+            
+            document.getElementById('grade-3-count').innerText = counts[3];
+            document.getElementById('grade-2-count').innerText = counts[2];
+            document.getElementById('grade-1-count').innerText = counts[1];
+            document.getElementById('ungraded-count').innerText = counts[0];
+        });
     </script>
-====
 </main>
 </div>
 <app-mobile-nav active-page="summary"></app-mobile-nav>
