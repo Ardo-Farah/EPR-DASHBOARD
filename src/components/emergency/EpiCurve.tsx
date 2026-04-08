@@ -1,5 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Line, ComposedChart } from "recharts";
-import { EpiWeekData } from "@/data/mockData";
+import type { EpiWeekData } from "@/api/types";
 
 interface EpiCurveProps {
   data: EpiWeekData[];

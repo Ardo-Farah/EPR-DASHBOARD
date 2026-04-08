@@ -1,15 +1,11 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
-import { DemographicData } from "@/data/mockData";
+import type { DemographicData } from "@/api/types";
 
 interface DemographicsSectionProps {
   data: DemographicData[];
 }
 
 const DemographicsSection = ({ data }: DemographicsSectionProps) => {
-  const chartData = data.map(d => ({
-    ...d,
-    maleNeg: -d.male,
-  }));
 
   const totalMale = data.reduce((s, d) => s + d.male, 0);
   const totalFemale = data.reduce((s, d) => s + d.female, 0);

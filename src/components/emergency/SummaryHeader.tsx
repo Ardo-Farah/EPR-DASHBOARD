@@ -1,4 +1,4 @@
-import { Emergency } from "@/data/mockData";
+import type { Emergency } from "@/api/types";
 import { Skull, Users, TrendingUp, MapPin, Activity } from "lucide-react";
 
 interface SummaryHeaderProps {

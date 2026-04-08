@@ -1,4 +1,4 @@
-import { CountyData } from "@/data/mockData";
+import type { CountyData } from "@/api/types";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 
 interface CaseBreakdownTableProps {

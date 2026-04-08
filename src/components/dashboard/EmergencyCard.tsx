@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { Emergency } from "@/data/mockData";
-import { TrendingUp, TrendingDown, Minus, ChevronRight, Skull, Users, MapPin } from "lucide-react";
+import type { Emergency } from "@/api/types";
+import { TrendingUp, TrendingDown, Minus, ChevronRight, Skull, MapPin } from "lucide-react";
 
 interface EmergencyCardProps {
   emergency: Emergency;

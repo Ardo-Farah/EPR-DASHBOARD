@@ -1,7 +1,11 @@
-import { quickInsights } from "@/data/mockData";
 import { AlertTriangle, CheckCircle, XCircle } from "lucide-react";
+import type { QuickInsight } from "@/api/types";
 
-const QuickInsights = () => {
+interface QuickInsightsProps {
+  insights: QuickInsight[];
+}
+
+const QuickInsights = ({ insights }: QuickInsightsProps) => {
   const iconMap = {
     warning: AlertTriangle,
     success: CheckCircle,
@@ -18,7 +22,7 @@ const QuickInsights = () => {
     <div className="bg-card border border-border rounded-lg p-5 shadow-card">
       <h3 className="text-sm font-semibold text-card-foreground mb-3">Quick Insights</h3>
       <div className="space-y-2">
-        {quickInsights.map((insight, i) => {
+        {insights.map((insight, i) => {
           const Icon = iconMap[insight.type];
           return (
             <div

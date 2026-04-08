@@ -1,7 +1,11 @@
 import { AlertTriangle, Activity, TrendingUp, Shield } from "lucide-react";
-import { emergencies } from "@/data/mockData";
+import type { Emergency } from "@/api/types";
 
-const KPIStrip = () => {
+interface KPIStripProps {
+  emergencies: Emergency[];
+}
+
+const KPIStrip = ({ emergencies }: KPIStripProps) => {
   const newEvents = emergencies.filter(e => e.trend === "increasing").length;
   const ongoing = emergencies.filter(e => e.status === "active").length;
   const outbreaks = emergencies.filter(e => e.type === "outbreak").length;

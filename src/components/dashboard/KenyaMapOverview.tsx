@@ -1,5 +1,3 @@
-import { emergencies } from "@/data/mockData";
-
 const KenyaMapOverview = () => {
   // Simplified Kenya county regions with approximate positions
   const countyPositions: Record<string, { x: number; y: number }> = {
